@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/coverage/
+*.tsbuildinfo
+.env*
+*.pem
+*.key
+*.log
+.DS_Store
+.wrangler/
+.next/
+.openai/
+outputs/
+work/

@@ -1,0 +1,13 @@
+.wordmark {
+  display: block;
+  flex: none;
+  width: 168px;
+  height: auto;
+}
+
+@media (max-width: 639px) {
+  .wordmark {
+    width: auto;
+    height: 44px;
+  }
+}

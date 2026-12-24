@@ -1,0 +1,394 @@
+.workbench {
+  --matchstick-red: #ca4131;
+  --matchstick-blue: #2f72bc;
+  width: 100%;
+  max-width: 86rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem) 2.25rem;
+  color: var(--ink-1);
+}
+
+.header,
+.boardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.header h1,
+.boardHeader h2,
+.results h2 {
+  margin: 0;
+  color: var(--ink-0);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.header h1 {
+  font-size: var(--text-page);
+}
+
+.actions,
+.presets,
+.canvasToolbar,
+.customOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.presets {
+  margin-block: 1rem;
+}
+
+.presets button[aria-pressed='true'],
+.canvasToolbar button[aria-pressed='true'] {
+  color: var(--action);
+  border-color: var(--action);
+  background: var(--action-wash);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.layout[data-free='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace,
+.results {
+  min-width: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.boardHeader {
+  padding-block: 0.75rem;
+}
+
+.canvasToolbar {
+  align-items: center;
+  margin-block-end: 0.5rem;
+}
+
+.canvasToolbar button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.customToolbar {
+  column-gap: 1rem;
+}
+
+.colorSwatch {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.colorSwatch[data-color='red'] {
+  background: var(--matchstick-red);
+}
+
+.colorSwatch[data-color='blue'] {
+  background: var(--matchstick-blue);
+}
+
+.stickCount {
+  margin-inline-end: 0.18rem;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.boardHeader h2,
+.results h2 {
+  font-size: var(--text-title-m);
+}
+
+.boardHeader p {
+  margin: 0.2rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.boardSurface {
+  isolation: isolate;
+  height: clamp(22rem, 55dvh, 36rem);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-1);
+}
+
+.boardSurface[data-photo='true'] {
+  border-radius: var(--radius-paper);
+  background: var(--white);
+}
+
+.board {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board[data-mode='add'],
+.board[data-mode='crop'] {
+  cursor: crosshair;
+}
+
+.board[data-pan-mode='true'] {
+  cursor: grab;
+}
+
+.board[data-panning='true'] {
+  cursor: grabbing;
+}
+
+.photo {
+  opacity: 0.62;
+}
+.board:not([data-mode='try']) .photo {
+  opacity: 0.7;
+}
+.board[data-mode='crop'] .stick {
+  opacity: 0.28;
+}
+
+.stickInput {
+  cursor: pointer;
+}
+
+.stick[role='button'] {
+  outline: none;
+}
+
+.stick:focus-visible .stickFocus,
+.stick[data-selected='true'][data-removed='false'] .stickFocus {
+  stroke: var(--action);
+}
+
+@media (hover: hover) {
+  .stick[role='button']:hover .stickFocus {
+    stroke: var(--action);
+  }
+  .board[data-mode='delete'] .stick[role='button']:hover .stickFocus {
+    stroke: var(--cinnabar);
+  }
+}
+
+.photoStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.workspace > .photoStatus {
+  padding-block: 0.75rem;
+}
+
+.spinner {
+  flex: 0 0 1rem;
+  height: 1rem;
+  border: 2px solid var(--rule-strong);
+  border-block-start-color: var(--action);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: lab-loading-spin 0.9s linear infinite;
+  }
+}
+
+.results {
+  padding-block-start: 0.75rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.7rem 0;
+}
+
+.metric {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-1);
+  padding: 0.55rem 0.6rem;
+}
+
+.metric dt {
+  color: var(--ink-2);
+  font-size: var(--text-small);
+}
+
+.metricValue {
+  margin: 0.1rem 0 0;
+  color: var(--ink-0);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.5vw, 1.72rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricValue span {
+  margin-inline-start: 0.2rem;
+  font-family: var(--font-sans);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.delta {
+  margin: 0.3rem 0 0;
+  color: var(--destructive);
+  font-size: var(--text-caption);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.shapeCounts {
+  margin-top: 0.7rem;
+}
+
+.shapeCounts h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 680;
+}
+
+.sizeTableScroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  margin-block-start: 0.35rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.sizeTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-small);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.sizeTable tr {
+  --row-background: var(--paper-0);
+}
+
+.sizeTable thead tr {
+  --row-background: var(--paper-2);
+  color: var(--ink-1);
+}
+
+.sizeTable th,
+.sizeTable td {
+  background: var(--row-background);
+  padding: 0.38rem 0.26rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.sizeTable tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  border-inline-end: 1px solid var(--rule);
+  text-align: left;
+}
+
+.sizeTable tbody th {
+  font-weight: 600;
+}
+
+.sizeTable tbody th small {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+
+.sizeTable :is(th:first-child, td, th:last-child) {
+  white-space: nowrap;
+}
+
+.sizeTable th[aria-label] {
+  min-width: 3.5rem;
+}
+
+.sizeTable tr[data-selected='true'] {
+  --row-background: var(--ochre-wash);
+}
+
+.change {
+  margin-inline-start: 0.22rem;
+  font-weight: 670;
+  font-variant-numeric: tabular-nums;
+}
+
+.change[data-direction='loss'] {
+  color: var(--destructive);
+}
+
+.change[data-direction='gain'] {
+  color: var(--pine);
+}
+
+@media (max-width: 51rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .boardSurface {
+    height: clamp(17rem, 45dvh, 29rem);
+  }
+  .results {
+    display: contents;
+  }
+  .counts,
+  .shapeCounts {
+    min-width: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--paper-1);
+    padding: 0.65rem 0.8rem;
+  }
+  .counts {
+    grid-row: 1;
+  }
+  .metrics {
+    margin: 0.45rem 0 0;
+  }
+}
+
+@media (max-width: 25rem) {
+  .actions,
+  .presets,
+  .canvasToolbar {
+    gap: 0.32rem;
+  }
+  .presets button {
+    padding-inline: 0.36rem;
+  }
+  .stickInput {
+    stroke-width: 24;
+  }
+}
